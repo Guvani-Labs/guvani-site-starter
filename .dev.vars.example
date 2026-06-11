@@ -1,4 +1,8 @@
 # Secrets for local Pages Functions (wrangler pages dev). Do not commit .dev.vars.
+#
+# Optional — only needed when using the Resend contact module.
+# See modules/resend/README.md and modules/resend/env.example.
+
 RESEND_API_KEY=
 CONTACT_TO_EMAIL=you@example.com
 CONTACT_FROM_EMAIL=Acme Co <onboarding@resend.dev>
