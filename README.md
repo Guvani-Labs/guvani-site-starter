@@ -4,6 +4,20 @@ Vite + React + TypeScript marketing site template for client sites on **Cloudfla
 
 Includes bilingual i18n (sv/en), runtime SEO, a landing + contact layout, and an **optional contact form** backed by Cloudflare Pages Functions.
 
+## Runtime SEO (required)
+
+Per-route title, description, canonical, Open Graph, Twitter cards, and JSON-LD are applied by **`usePageSeo()`** in `App.tsx`. The hook reads `seo.*` keys from locales and `site.origin` from `site.config.ts`.
+
+**Must be wired at kickoff:**
+
+1. `main.tsx` — `BrowserRouter` + `LanguageProvider` + import `./lib/i18n`
+2. `App.tsx` — call `usePageSeo()` on the root component (see template)
+3. `site.config.ts` — set `site.origin` to the canonical production URL
+4. `src/locales/*.json` — fill `seo.home`, `seo.contact`, etc. for each route
+5. `public/sitemap.xml` and `public/robots.txt` — same domain as `site.origin`
+
+If `usePageSeo()` is removed or never called, crawlers and social previews only see the static tags in `index.html` (home page only). See [docs/SEO-TIERS.md](docs/SEO-TIERS.md).
+
 **Agents:** Read **[docs/GUVANI.md](docs/GUVANI.md)** first — what Guvani does, template repos, and the client-project `docs/` gitignore rule.
 
 SEO tiers: **[docs/SEO-TIERS.md](docs/SEO-TIERS.md)** — e.g. *"prepare this repo for SEO Nivå 3"*.

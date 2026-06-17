@@ -40,13 +40,14 @@ Säkerställer att sajten är tekniskt korrekt för sökmotorer: rätt metadata,
 | Leverans | Var i repot |
 |----------|-------------|
 | Meta-taggar, canonical, Open Graph, Twitter cards | `src/lib/seo.ts`, `index.html`, `src/hooks/usePageSeo.ts` |
+| **Runtime SEO wired** | `main.tsx`: `BrowserRouter` + `LanguageProvider`; **`App.tsx` must call `usePageSeo()`** on the root component so meta, canonical, and JSON-LD update per route — without this, only the static tags in `index.html` apply |
 | Per-sida SEO-copy | `src/locales/sv.json`, `src/locales/en.json` (`seo.*`) |
-| Sidregister (path → seo-nyckel) | `src/lib/page-seo-map.ts` + routes i `src/App.tsx` |
-| Produktionsdomän | `src/site.config.ts` eller `src/lib/site-nap.ts` (`SITE_ORIGIN`) |
+| Sidregister (path → seo-nyckel) | `site.config.ts` (`resolveSeoPage`) + routes i `src/App.tsx` |
+| Produktionsdomän | `src/site.config.ts` (`site.origin`) — must match canonical, sitemap, and `robots.txt` |
 | Sitemap | `public/sitemap.xml` — uppdatera vid nya sidor |
 | robots.txt | `public/robots.txt` |
-| Schema markup (Organization, WebSite) | `src/lib/seo.ts` (`upsertJsonLd`); statisk fallback i `index.html` |
-| OG-bild | `public/og-image.svg` |
+| Schema markup (Organization, WebSite) | `src/lib/seo.ts` (`upsertJsonLd`); statisk fallback i `index.html` för crawlers utan JS |
+| OG-bild | Client photo under `public/` (absolute URL in runtime SEO) or `public/og-image.svg` as template fallback — set `site.origin` + path in `applySeo` |
 | Semantisk struktur | En **H1 per sida**; dekorativ hero-rubrik → `<p>` (inte `<h1>`) |
 | Bild-ALT och filnamn | Beskrivande filnamn; `<img alt=…>` för innehållsbilder |
 | Dekorativa bilder/mockups | `aria-hidden="true"` — ingen falsk ALT |
